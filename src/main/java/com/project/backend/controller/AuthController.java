@@ -8,6 +8,9 @@ import com.project.backend.repository.UserRepository;
 
 import java.util.Optional;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+
 @RestController
 @RequestMapping("/api/auth")
 @CrossOrigin("*")
@@ -22,13 +25,13 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public User login(@RequestBody User user) {
+    public ResponseEntity<?> login(@RequestBody User user) {
         Optional<User> u = userRepository.findByEmail(user.getEmail());
 
         if (u.isPresent() && u.get().getPassword().equals(user.getPassword())) {
-            return u.get();
+            return ResponseEntity.ok(u.get());
         } else {
-            throw new RuntimeException("Invalid login");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid login credentials");
         }
     }
 }

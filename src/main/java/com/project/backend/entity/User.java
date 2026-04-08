@@ -16,8 +16,9 @@ public class User {
     private String email;
 
     private String password;
-
     private String role;
+    private String userClass;
+    private String department;
 
     public User() {}
 
@@ -34,4 +35,10 @@ public class User {
 
     public String getRole() { return role; }
     public void setRole(String role) { this.role = role; }
+
+    public String getUserClass() { return userClass; }
+    public void setUserClass(String userClass) { this.userClass = userClass; }
+
+    public String getDepartment() { return department; }
+    public void setDepartment(String department) { this.department = department; }
 }

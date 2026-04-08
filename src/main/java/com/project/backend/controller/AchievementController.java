@@ -21,23 +21,41 @@ public class AchievementController {
     @Autowired
     private UserRepository userRepository;
 
+    // ✅ ADD ACHIEVEMENT (FIXED)
     @PostMapping("/add/{userId}")
     public Achievement add(@PathVariable Long userId,
                            @RequestBody Achievement a) {
 
-        User user = userRepository.findById(userId).orElseThrow();
+        // 🔥 SAFE USER FETCH
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found with ID: " + userId));
+
         a.setUser(user);
 
         return achievementRepository.save(a);
     }
 
+    // ✅ GET STUDENT ACHIEVEMENTS
     @GetMapping("/student/{userId}")
     public List<Achievement> student(@PathVariable Long userId) {
+
+        // 🔥 OPTIONAL: CHECK USER EXISTS
+        if (!userRepository.existsById(userId)) {
+            throw new RuntimeException("User not found with ID: " + userId);
+        }
+
         return achievementRepository.findByUserId(userId);
     }
 
+    // ✅ GET ALL ACHIEVEMENTS
     @GetMapping("/all")
     public List<Achievement> all() {
         return achievementRepository.findAll();
+    }
+
+    // ✅ GET BY CLASS
+    @GetMapping("/teacher/{userClass}")
+    public List<Achievement> teacher(@PathVariable String userClass) {
+        return achievementRepository.findByUserUserClass(userClass);
     }
 }

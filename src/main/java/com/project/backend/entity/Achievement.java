@@ -2,6 +2,7 @@ package com.project.backend.entity;
 
 import jakarta.persistence.*;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @Entity
 @Table(name = "achievements")
@@ -39,4 +40,14 @@ public class Achievement {
 
     public User getUser() { return user; }
     public void setUser(User user) { this.user = user; }
+
+    @JsonProperty("studentName")
+    public String getStudentName() {
+        return user != null ? user.getName() : null;
+    }
+
+    @JsonProperty("userClass")
+    public String getUserClass() {
+        return user != null ? user.getUserClass() : null;
+    }
 }
