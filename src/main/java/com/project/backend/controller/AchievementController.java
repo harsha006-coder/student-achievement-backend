@@ -12,7 +12,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/achievements")
-@CrossOrigin("*")
 public class AchievementController {
 
     @Autowired
